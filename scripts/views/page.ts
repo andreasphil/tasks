@@ -96,7 +96,7 @@ export default defineComponent({
     const baseTitle = document.title;
 
     watchEffect(() => {
-      if (pageTitle.value) document.title = `${pageTitle.value} | ${baseTitle}`;
+      if (pageTitle.value) document.title = `${pageTitle.value} - ${baseTitle}`;
     });
 
     onUnmounted(() => (document.title = baseTitle));
