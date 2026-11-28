@@ -45,7 +45,8 @@ function render(state) {
       return;
     }
 
-    returnValue = event.target?.value;
+    returnValue = event.target.value;
+    event.preventDefault();
     dialog.close();
   });
 
