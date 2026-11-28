@@ -1,4 +1,4 @@
-import { computed, defineComponent, watch } from "vue";
+import { computed, defineComponent, useModel, watch } from "vue";
 import { getDateHint } from "../lib/date.ts";
 import { html } from "../lib/html.ts";
 import { CalendarCheck2, CalendarX2 } from "../lib/icons.ts";
@@ -19,23 +19,9 @@ export default defineComponent({
   setup(props, { emit }) {
     // Model value handling -----------------------------------
 
-    const visible = computed({
-      get() {
-        return props.modelValue;
-      },
-      set(val) {
-        emit("update:modelValue", val);
-      },
-    });
+    const visible = useModel(props, "modelValue");
 
-    const selectedDate = computed({
-      get() {
-        return props.selectedDate;
-      },
-      set(val) {
-        emit("update:selectedDate", val);
-      },
-    });
+    const selectedDate = useModel(props, "selectedDate");
 
     watch(visible, (is, was) => {
       if (is && !was) selectedDate.value = undefined;

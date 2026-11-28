@@ -1,4 +1,4 @@
-import { computed, defineComponent, nextTick, onUnmounted, ref, useTemplateRef, watch } from "vue";
+import { defineComponent, nextTick, onUnmounted, ref, useModel, useTemplateRef, watch } from "vue";
 import BaseDialog from "../components/dialog.ts";
 import { html } from "../lib/html.ts";
 import { Download } from "../lib/icons.ts";
@@ -16,28 +16,18 @@ export default defineComponent({
 
   emits: ["update:modelValue"],
 
-  setup(props, { emit }) {
+  setup(props) {
     // Visbility ----------------------------------------------
 
-    const visible = computed({
-      get() {
-        return props.modelValue;
-      },
-      set(val) {
-        emit("update:modelValue", val);
-      },
-    });
+    const visible = useModel(props, "modelValue");
 
     const confirmButtonEl = useTemplateRef<HTMLButtonElement | null>("confirmButtonEl");
 
-    watch(
-      () => props.modelValue,
-      async (is, was) => {
-        if (!is || is === was) return;
-        await nextTick();
-        confirmButtonEl.value?.focus();
-      },
-    );
+    watch(visible, async (is, was) => {
+      if (!is || is === was) return;
+      await nextTick();
+      confirmButtonEl.value?.focus();
+    });
 
     // Page download ------------------------------------------
 
@@ -56,7 +46,7 @@ export default defineComponent({
     }
 
     watch(
-      () => props.modelValue,
+      visible,
       (is, was) => {
         if (is && !was) createDownloadUrl(pageText.value);
         else if (!is && downloadUrl.value) URL.revokeObjectURL(downloadUrl.value);

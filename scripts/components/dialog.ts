@@ -1,4 +1,4 @@
-import { defineComponent, onMounted, useTemplateRef, watch } from "vue";
+import { defineComponent, onMounted, useModel, useTemplateRef, watch } from "vue";
 import { html } from "../lib/html.ts";
 
 export default defineComponent({
@@ -11,24 +11,23 @@ export default defineComponent({
 
   emits: ["update:modelValue"],
 
-  setup(props, { emit }) {
+  setup(props) {
     const dialogEl = useTemplateRef<HTMLDialogElement | null>("dialogEl");
 
-    watch(
-      () => props.modelValue,
-      (is, was) => {
-        if (is === was) return;
-        else if (is) dialogEl.value?.showModal();
-        else dialogEl.value?.close();
-      },
-    );
+    const visible = useModel(props, "modelValue");
+
+    watch(visible, (is, was) => {
+      if (is === was) return;
+      else if (is) dialogEl.value?.showModal();
+      else dialogEl.value?.close();
+    });
 
     onMounted(() => {
-      if (props.modelValue) dialogEl.value?.showModal();
+      if (visible.value) dialogEl.value?.showModal();
     });
 
     function hide() {
-      emit("update:modelValue", false);
+      visible.value = false;
     }
 
     return { dialogEl, hide };
