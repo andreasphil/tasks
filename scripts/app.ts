@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { CommandBar } from "@andreasphil/command-bar";
 import { Textarea2 } from "@andreasphil/textarea2";
 import "temporal-polyfill/global";
@@ -36,6 +37,15 @@ app.component("Layout", Layout);
 app.component("SidebarLink", SidebarLink);
 
 app.mount("#app");
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) registerServiceWorker();
+
+async function registerServiceWorker() {
+  await navigator.serviceWorker.register("./sw.js");
+  const { active } = await navigator.serviceWorker.ready;
+  const urls = [location.href, ...performance.getEntriesByType("resource").map((e) => e.name)];
+  active?.postMessage({ type: "cache", urls });
+}
 
 app.config.compilerOptions.isCustomElement = (tag) => {
   return ["textarea-2", "command-bar"].includes(tag);

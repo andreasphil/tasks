@@ -11,6 +11,6 @@
     "target": "esnext",
     "verbatimModuleSyntax": true
   },
-  "exclude": ["**/*.config.js", "./dist/**/*"],
+  "exclude": ["**/*.config.js", "./dist/**/*", "./public/**/*"],
   "include": ["**/*.js", "**/*.ts"]
 }
