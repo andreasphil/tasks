@@ -114,85 +114,60 @@ export default defineComponent({
       updateDueDate(date);
     }
 
+    function updateItem(
+      target: number | "selection",
+      update: Parameters<typeof updateOnPage>[1],
+      { shiftSelection = false } = {},
+    ) {
+      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
+        const index = target === "selection" ? selectedLines()[0] : target;
+        const selectionBefore = selectionStart();
+        const lenBefore = pageText.value?.length ?? 0;
+
+        updateOnPage(index, update);
+
+        const lenAfter = pageText.value?.length ?? 0;
+        const offset = shiftSelection ? lenAfter - lenBefore : 0;
+
+        await nextTick();
+        select({ to: "absolute", start: selectionBefore + offset });
+      });
+    }
+
     function updateDueDate(dueDate: Temporal.PlainDate | RelativeDate | undefined) {
       const newDate = typeof dueDate === "string" ? resolveRelativeDate(dueDate) : dueDate;
 
-      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
-        let oldSelection = selectionStart();
-
-        updateOnPage(selectedLines()[0], (item) => {
-          item.dueDate = newDate;
-        });
-
-        await nextTick();
-        select({ to: "absolute", start: oldSelection });
+      updateItem("selection", (item) => {
+        item.dueDate = newDate;
       });
     }
 
     function postpone(time: "1d" | "1w") {
-      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
-        let oldSelection = selectionStart();
+      updateItem("selection", (item) => {
+        let base = item.dueDate ?? Temporal.Now.plainDateISO();
 
-        updateOnPage(selectedLines()[0], (item) => {
-          let base = item.dueDate ?? Temporal.Now.plainDateISO();
+        if (time === "1d") base = base.add({ days: 1 });
+        else if (time === "1w") base = base.add({ weeks: 1 });
 
-          if (time === "1d") base = base.add({ days: 1 });
-          else if (time === "1w") base = base.add({ weeks: 1 });
-
-          item.dueDate = base;
-        });
-
-        await nextTick();
-        select({ to: "absolute", start: oldSelection });
+        item.dueDate = base;
       });
     }
 
-    function updateStatus(status: TaskStatus) {
-      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
-        let oldSelection = selectionStart();
-
-        let effectiveIndex = selectedLines()[0];
-
-        updateOnPage(effectiveIndex, (item) => {
-          if (item.type !== "task") item.type = "task";
-          item.status = status;
-        });
-
-        await nextTick();
-        select({ to: "absolute", start: oldSelection });
-      });
-    }
-
-    function setStatus(index: number, status: TaskStatus) {
-      textareaEl.value?.act(async ({ selectionStart, select }) => {
-        let oldSelection = selectionStart();
-
-        updateOnPage(index, (item) => {
-          if (item.type !== "task") item.type = "task";
-          item.status = status;
-        });
-
-        await nextTick();
-        select({ to: "absolute", start: oldSelection });
+    function setStatus(target: number | "selection", status: TaskStatus) {
+      updateItem(target, (item) => {
+        if (item.type !== "task") item.type = "task";
+        item.status = status;
       });
     }
 
     function updateType(type: Item["type"]) {
-      textareaEl.value?.act(async ({ selectedLines, select, selectionStart }) => {
-        const lenBefore = pageText.value?.length ?? 0;
-        const selectionBefore = selectionStart();
-
-        updateOnPage(selectedLines()[0], (item) => {
+      updateItem(
+        "selection",
+        (item) => {
           item.type = type;
-        });
-
-        const lenAfter = pageText.value?.length ?? 0;
-        await nextTick();
-        select({
-          to: "absolute",
-          start: selectionBefore + lenAfter - lenBefore,
-        });
-      });
+        },
+        { shiftSelection: true },
+      );
     }
 
     // Editor hooks and customizations ------------------------
@@ -366,7 +341,7 @@ export default defineComponent({
         chord: "o",
         groupName: "Set status",
         icon: renderSvgFromString(CircleDashed),
-        action: () => updateStatus("incomplete"),
+        action: () => setStatus("selection", "incomplete"),
       },
       {
         id: "task:status:complete",
@@ -375,7 +350,7 @@ export default defineComponent({
         chord: "x",
         groupName: "Set status",
         icon: renderSvgFromString(Check),
-        action: () => updateStatus("completed"),
+        action: () => setStatus("selection", "completed"),
       },
       {
         id: "task:status:inProgress",
@@ -384,7 +359,7 @@ export default defineComponent({
         chord: "/",
         groupName: "Set status",
         icon: renderSvgFromString(Construction),
-        action: () => updateStatus("inProgress"),
+        action: () => setStatus("selection", "inProgress"),
       },
       {
         id: "task:status:important",
@@ -392,7 +367,7 @@ export default defineComponent({
         groupName: "Set status",
         chord: "*",
         icon: renderSvgFromString(Star),
-        action: () => updateStatus("important"),
+        action: () => setStatus("selection", "important"),
       },
       {
         id: "task:status:question",
@@ -401,7 +376,7 @@ export default defineComponent({
         chord: "?",
         groupName: "Set status",
         icon: renderSvgFromString(HelpCircle),
-        action: () => updateStatus("question"),
+        action: () => setStatus("selection", "question"),
       },
 
       // Type
