@@ -13,7 +13,7 @@ import {
   watch,
 } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { confirm } from "../../common/cap.js";
+import { confirm } from "../../vendor/cap.js";
 import { html } from "../lib/html.ts";
 import {
   Bookmark,
