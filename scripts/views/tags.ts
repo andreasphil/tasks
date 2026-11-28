@@ -1,5 +1,4 @@
 import { computed, defineComponent } from "vue";
-import Item from "../components/item.ts";
 import { html } from "../lib/html.ts";
 import { BookmarkX } from "../lib/icons.ts";
 import type { TaskStatus } from "../lib/parser.ts";
@@ -8,8 +7,6 @@ import { useTagsPage } from "../stores/tagsPage.ts";
 
 export default defineComponent({
   name: "Tags",
-
-  components: { Item },
 
   setup() {
     const { text, updateOnPage } = useTagsPage();

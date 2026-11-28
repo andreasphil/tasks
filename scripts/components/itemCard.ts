@@ -1,14 +1,11 @@
 import { computed, defineComponent, type PropType } from "vue";
-import { type RouterLinkProps, RouterLink } from "vue-router";
-import { default as PageItem } from "../components/item.ts";
+import type { RouterLinkProps } from "vue-router";
 import { html } from "../lib/html.ts";
 import type { Item } from "../lib/parser.ts";
 import type { StatusPageItem } from "../stores/statusPage.ts";
 
 export default defineComponent({
   name: "ItemCard",
-
-  components: { PageItem, RouterLink },
 
   props: {
     item: { type: Object as PropType<StatusPageItem>, required: true },
@@ -42,7 +39,7 @@ export default defineComponent({
       @dragstart="$emit('isDragging', true)"
       draggable="true"
     >
-      <PageItem :item="cardRepresentation" />
+      <Item :item="cardRepresentation" />
 
       <RouterLink v-if="item.pageName" class="pageName" :to="source">
         {{ item.pageName }}

@@ -1,13 +1,10 @@
 import { defineComponent, nextTick, onUnmounted, ref, useModel, useTemplateRef, watch } from "vue";
-import BaseDialog from "../components/dialog.ts";
 import { html } from "../lib/html.ts";
 import { Download } from "../lib/icons.ts";
 import { usePage } from "../stores/page.ts";
 
 export default defineComponent({
   name: "DownloadDialog",
-
-  components: { BaseDialog },
 
   props: {
     pageId: { type: String, required: true },

@@ -2,12 +2,9 @@ import { computed, defineComponent, useModel, watch } from "vue";
 import { getDateHint } from "../lib/date.ts";
 import { html } from "../lib/html.ts";
 import { CalendarCheck2, CalendarX2 } from "../lib/icons.ts";
-import BaseDialog from "./dialog.ts";
 
 export default defineComponent({
   name: "DueDateDialog",
-
-  components: { BaseDialog },
 
   props: {
     modelValue: { type: Boolean, default: false },

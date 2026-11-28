@@ -1,13 +1,9 @@
 import { defineComponent } from "vue";
-import { RouterLink } from "vue-router";
-import Layout from "../components/layout.ts";
 import { html } from "../lib/html.ts";
 import { Ghost } from "../lib/icons.ts";
 
 export default defineComponent({
   name: "NotFound",
-
-  components: { Layout, RouterLink },
 
   setup() {
     return {

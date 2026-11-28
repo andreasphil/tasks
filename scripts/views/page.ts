@@ -23,9 +23,6 @@ import {
   watchEffect,
 } from "vue";
 import { useRoute } from "vue-router";
-import DownloadDialog from "../components/downloadDialog.ts";
-import DueDateDialog from "../components/dueDateDialog.ts";
-import { default as PageItem } from "../components/item.ts";
 import { html } from "../lib/html.ts";
 import {
   Bookmark,
@@ -51,8 +48,6 @@ import { useTags } from "../stores/tags.ts";
 
 export default defineComponent({
   name: "Page",
-
-  components: { DownloadDialog, DueDateDialog, PageItem },
 
   setup() {
     // Current page -------------------------------------------
@@ -506,7 +501,7 @@ export default defineComponent({
         <textarea-2 v-if="pageText !== undefined" class="editor" overscroll ref="textareaEl">
           <textarea spellcheck="false" v-model="pageText"></textarea>
           <div class="t2-output" custom>
-            <PageItem
+            <Item
               v-for="(item, index) in items"
               :as="index === 0 ? 'heading' : undefined"
               :item="item"

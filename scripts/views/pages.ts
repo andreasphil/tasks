@@ -12,10 +12,8 @@ import {
   toValue,
   watch,
 } from "vue";
-import { RouterView, useRoute, useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { confirm } from "../../common/cap.js";
-import Layout from "../components/layout.ts";
-import SidebarLink from "../components/sidebarLink.ts";
 import { html } from "../lib/html.ts";
 import {
   Bookmark,
@@ -34,8 +32,6 @@ import { useTodayCount } from "../stores/todayCount.ts";
 
 export default defineComponent({
   name: "Pages",
-
-  components: { Layout, SidebarLink, RouterView },
 
   setup() {
     const router = useRouter();

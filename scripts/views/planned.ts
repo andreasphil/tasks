@@ -1,5 +1,4 @@
 import { computed, defineComponent } from "vue";
-import Item from "../components/item.ts";
 import { html } from "../lib/html.ts";
 import { Calendar } from "../lib/icons.ts";
 import type { TaskStatus } from "../lib/parser.ts";
@@ -8,8 +7,6 @@ import { usePlannedPage } from "../stores/plannedPage.ts";
 
 export default defineComponent({
   name: "Planned",
-
-  components: { Item },
 
   setup() {
     const { text, updateOnPage } = usePlannedPage();

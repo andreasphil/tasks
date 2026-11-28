@@ -1,11 +1,9 @@
 import { defineComponent, type PropType } from "vue";
-import { type RouteLocationRaw, RouterLink } from "vue-router";
+import type { RouteLocationRaw } from "vue-router";
 import { html } from "../lib/html.ts";
 
 export default defineComponent({
   name: "SidebarLink",
-
-  components: { RouterLink },
 
   props: {
     to: { type: Object as PropType<RouteLocationRaw>, required: true },
