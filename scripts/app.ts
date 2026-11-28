@@ -4,7 +4,6 @@ import "temporal-polyfill/global";
 import { createApp, defineComponent } from "vue";
 import "../style/style.css";
 import BaseDialog from "./components/dialog.ts";
-import DownloadDialog from "./components/downloadDialog.ts";
 import DueDateDialog from "./components/dueDateDialog.ts";
 import Item from "./components/item.ts";
 import ItemCard from "./components/itemCard.ts";
@@ -30,7 +29,6 @@ const app = createApp(App);
 app.use(router);
 
 app.component("BaseDialog", BaseDialog);
-app.component("DownloadDialog", DownloadDialog);
 app.component("DueDateDialog", DueDateDialog);
 app.component("Item", Item);
 app.component("ItemCard", ItemCard);

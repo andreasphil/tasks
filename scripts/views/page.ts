@@ -32,7 +32,6 @@ import {
   Check,
   CircleDashed,
   Construction,
-  Download,
   Ghost,
   Heading1,
   HelpCircle,
@@ -56,7 +55,7 @@ export default defineComponent({
 
     const pageId = computed(() => route.params.id?.toString());
 
-    const { pageExists, pageText, pageTitle, updateOnPage } = usePage(() => pageId.value);
+    const { pageText, pageTitle, updateOnPage } = usePage(() => pageId.value);
 
     const { formatPage } = usePages();
 
@@ -300,14 +299,6 @@ export default defineComponent({
 
     const items = computed(() => pageText.value?.split("\n").map((line) => parse.withMemo(line)));
 
-    // Downloads ----------------------------------------------
-
-    const downloadDialog = ref(false);
-
-    function beginDownload() {
-      downloadDialog.value = true;
-    }
-
     // Command bar integration --------------------------------
 
     let cleanup: (() => void) | null = null;
@@ -460,16 +451,6 @@ export default defineComponent({
         icon: renderSvgFromString(Check),
         action: () => updateType("task"),
       },
-
-      // Page
-      {
-        id: "page:download",
-        name: "Download copy",
-        alias: ["save", "export"],
-        groupName: "Page",
-        icon: renderSvgFromString(Download),
-        action: () => beginDownload(),
-      },
     ];
 
     onMounted(() => {
@@ -481,13 +462,10 @@ export default defineComponent({
     });
 
     return {
-      pageExists,
       pageText,
       textareaEl,
       items,
       setStatus,
-      downloadDialog,
-      pageId,
       dueDateDialog,
       dueDateDialogValue,
       setDueDateFromDialog,
@@ -516,8 +494,6 @@ export default defineComponent({
         <p>This page doesn't exist.</p>
       </div>
     </article>
-
-    <DownloadDialog v-if="pageExists" v-model="downloadDialog" :pageId="pageId" />
 
     <DueDateDialog
       @confirmed="setDueDateFromDialog()"
