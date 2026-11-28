@@ -23,6 +23,7 @@ import {
   watchEffect,
 } from "vue";
 import { useRoute } from "vue-router";
+import { type RelativeDate, resolveRelativeDate } from "../lib/date.ts";
 import { html } from "../lib/html.ts";
 import {
   Bookmark,
@@ -113,26 +114,11 @@ export default defineComponent({
       updateDueDate(date);
     }
 
-    function updateDueDate(
-      dueDate: Temporal.PlainDate | "today" | "tomorrow" | "next-week" | "end-of-week" | undefined,
-    ) {
-      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
-        let newDate: Temporal.PlainDate | undefined;
-        let oldSelection = selectionStart();
+    function updateDueDate(dueDate: Temporal.PlainDate | RelativeDate | undefined) {
+      const newDate = typeof dueDate === "string" ? resolveRelativeDate(dueDate) : dueDate;
 
-        if (dueDate === "today") {
-          newDate = Temporal.Now.plainDateISO();
-        } else if (dueDate === "tomorrow") {
-          newDate = Temporal.Now.plainDateISO().add({ days: 1 });
-        } else if (dueDate === "next-week") {
-          const nextWeek = Temporal.Now.plainDateISO().add({ weeks: 1 });
-          newDate = nextWeek.subtract({ days: nextWeek.dayOfWeek - 1 });
-        } else if (dueDate === "end-of-week") {
-          const today = Temporal.Now.plainDateISO();
-          newDate = today.add({ days: 5 - today.dayOfWeek });
-        } else {
-          newDate = dueDate;
-        }
+      textareaEl.value?.act(async ({ selectedLines, selectionStart, select }) => {
+        let oldSelection = selectionStart();
 
         updateOnPage(selectedLines()[0], (item) => {
           item.dueDate = newDate;
@@ -222,35 +208,28 @@ export default defineComponent({
           name: "Today",
           icon: renderSvgFromString(Calendar),
           initial: true,
-          value: () => formatDate(Temporal.Now.plainDateISO()),
+          value: () => formatDate(resolveRelativeDate("today")),
         },
         {
           id: "tomorrow",
           name: "Tomorrow",
           icon: renderSvgFromString(Calendar),
           initial: true,
-          value: () => formatDate(Temporal.Now.plainDateISO().add({ days: 1 })),
+          value: () => formatDate(resolveRelativeDate("tomorrow")),
         },
         {
           id: "next-week",
           name: "Next week",
           icon: renderSvgFromString(Calendar),
           initial: true,
-          value: () => {
-            const nextWeek = Temporal.Now.plainDateISO().add({ weeks: 1 });
-            const newDate = nextWeek.subtract({ days: nextWeek.dayOfWeek - 1 });
-            return formatDate(newDate);
-          },
+          value: () => formatDate(resolveRelativeDate("next-week")),
         },
         {
           id: "end-of-week",
           name: "End of week",
           icon: renderSvgFromString(Calendar),
           initial: true,
-          value: () => {
-            const today = Temporal.Now.plainDateISO();
-            return formatDate(today.add({ days: 5 - today.dayOfWeek }));
-          },
+          value: () => formatDate(resolveRelativeDate("end-of-week")),
         },
         {
           id: "custom",

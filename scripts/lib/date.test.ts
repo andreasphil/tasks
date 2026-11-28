@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { describe, test } from "node:test";
-import { getDateHint } from "./date.ts";
+import { getDateHint, resolveRelativeDate } from "./date.ts";
 
 describe("date", () => {
   describe("getDateHint", () => {
@@ -32,6 +32,27 @@ describe("date", () => {
       mock.timers.enable({ apis: ["Date"], now: new Date("2024-07-25") });
       const hint = getDateHint("2024-07-30");
       assert.strictEqual(hint, "Tuesday (in 5 days)");
+    });
+  });
+
+  describe("resolveRelativeDate", () => {
+    const cases = [
+      ["today", "2024-07-25"],
+      ["tomorrow", "2024-07-26"],
+      ["next-week", "2024-07-29"],
+      ["end-of-week", "2024-07-26"],
+    ] as const;
+
+    for (const [preset, expected] of cases) {
+      test(`resolves ${preset}`, ({ mock }) => {
+        mock.timers.enable({ apis: ["Date"], now: new Date("2024-07-25") });
+        assert.strictEqual(resolveRelativeDate(preset).toString(), expected);
+      });
+    }
+
+    test("resolves next week to Monday when today is Sunday", ({ mock }) => {
+      mock.timers.enable({ apis: ["Date"], now: new Date("2024-07-28") });
+      assert.strictEqual(resolveRelativeDate("next-week").toString(), "2024-07-29");
     });
   });
 });
