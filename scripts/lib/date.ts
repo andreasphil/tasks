@@ -1,8 +1,8 @@
-const weekday = new Intl.DateTimeFormat(undefined, {
+const weekday = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
 });
 
-const relativeTIme = new Intl.RelativeTimeFormat(undefined, {
+const relativeTIme = new Intl.RelativeTimeFormat("en-US", {
   style: "long",
   numeric: "auto",
 });

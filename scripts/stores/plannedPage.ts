@@ -4,7 +4,7 @@ import type { Item } from "../lib/parser.ts";
 import { parse } from "./appParser.ts";
 import { usePages } from "./pages.ts";
 
-const dateHeading = new Intl.DateTimeFormat(undefined, {
+const dateHeading = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
   month: "long",
   day: "numeric",
