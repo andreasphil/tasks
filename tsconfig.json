@@ -9,8 +9,8 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "target": "esnext",
+    "types": ["node"],
     "verbatimModuleSyntax": true
   },
-  "exclude": ["**/*.config.js", "./dist/**/*", "./public/**/*"],
-  "include": ["**/*.js", "**/*.ts"]
+  "exclude": ["dist", "public", "*.config.ts"]
 }
