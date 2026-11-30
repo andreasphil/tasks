@@ -12,7 +12,7 @@
   .sidebar {
     flex: 0 0 auto;
     overflow: auto;
-    padding: 4rem 1rem 4rem var(--outer-spacing-y);
+    padding: 3.5rem 0.25rem 4rem calc(var(--outer-spacing-y) - 0.75rem);
     width: 16rem;
   }
 

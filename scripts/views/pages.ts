@@ -204,7 +204,9 @@ export default defineComponent({
     <Layout class="pages">
       <template #sidebar>
         <nav>
-          <strong>Tasks</strong>
+          <section>
+            <strong>Tasks</strong>
+          </section>
 
           <!-- Static contents -->
           <ul>
@@ -256,9 +258,10 @@ export default defineComponent({
                 Tags
               </SidebarLink>
             </li>
-            <li v-if="pageSidebarItems.length">
-              <hr />
-            </li>
+            <template v-if="pageSidebarItems.length">
+              <li><hr /></li>
+              <li class="caps-h">Pages</li>
+            </template>
 
             <!-- User pages -->
             <template v-for="page in pageSidebarItems">
