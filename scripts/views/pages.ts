@@ -211,13 +211,13 @@ export default defineComponent({
           <!-- Static contents -->
           <ul>
             <li>
-              <button type="button" variant="muted" @click="cmdBar?.open()">
+              <button type="button" data-variant="muted" @click="cmdBar?.open()">
                 <span v-html="Command" />
                 Go to anything
               </button>
             </li>
             <li>
-              <button type="button" variant="muted" @click="goToNewPage()">
+              <button type="button" data-variant="muted" @click="goToNewPage()">
                 <span v-html="Plus" />
                 Add page...
               </button>

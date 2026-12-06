@@ -97,7 +97,7 @@ export default defineComponent({
         </hgroup>
         <textarea class="editor" rows="5" v-model="rulesText" />
         <div class="actions">
-          <button @click="saveRules" variant="secondary">
+          <button @click="saveRules" data-variant="secondary">
             <span v-html="Save" />
             Save
           </button>
@@ -114,10 +114,10 @@ export default defineComponent({
           </p>
         </hgroup>
         <div class="actions">
-          <button @click="saveToFile" variant="secondary">
+          <button @click="saveToFile" data-variant="secondary">
             <span v-html="DownloadCloud" />Download backup
           </button>
-          <button @click="openFromFile" variant="muted">
+          <button @click="openFromFile" data-variant="muted">
             <span v-html="UploadCloud" />Restore backup
           </button>
         </div>

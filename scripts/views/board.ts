@@ -105,7 +105,7 @@ export default defineComponent({
       </h2>
 
       <div v-for="column in columns" class="column" :key="column.status">
-        <div has-fallback class="column-content">
+        <div data-has-fallback class="column-content">
           <ul class="cards">
             <ItemCard
               v-for="(item, i) in column.items"
@@ -114,7 +114,7 @@ export default defineComponent({
             />
           </ul>
 
-          <div fallback-for="empty">
+          <div data-fallback-for="empty">
             <span v-html="column.icon" />
           </div>
         </div>

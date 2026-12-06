@@ -13,9 +13,9 @@ export default defineComponent({
 
   template: html`
     <Layout>
-      <div has-fallback="empty" class="margin-y-outer-spacing">
+      <div data-has-fallback="empty" class="margin-y-outer-spacing">
         <div />
-        <div fallback-for="empty">
+        <div data-fallback-for="empty">
           <span v-html="Ghost" />
           <p>This URL doesn't exist.</p>
           <RouterLink :to="{ name: 'Home' }">Take me back</RouterLink>

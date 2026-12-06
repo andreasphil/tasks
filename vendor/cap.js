@@ -13,13 +13,13 @@ function render(state) {
   const template = document.createElement("div");
   const id = crypto.randomUUID();
 
-  template.innerHTML = `<dialog id="${id}" small class="trim">
+  template.innerHTML = `<dialog id="${id}" data-size="small" class="trim">
     <p></p>
     ${state.showPrompt ? `<input type="text" autofocus />` : ""}
     <footer>
       ${
         state.showCancel
-          ? `<button autofocus commandfor="${id}" command="close" variant="secondary">Cancel</button>`
+          ? `<button autofocus commandfor="${id}" command="close" data-variant="secondary">Cancel</button>`
           : ""
       }
       <button

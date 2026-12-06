@@ -40,7 +40,7 @@ export function defineSmartPage(options: {
     },
 
     template: html`
-      <article has-fallback>
+      <article data-has-fallback>
         <div>
           <textarea-2 v-if="text" overscroll class="editor">
             <textarea spellcheck="false" :value="text" readonly></textarea>
@@ -55,7 +55,7 @@ export function defineSmartPage(options: {
           </textarea-2>
         </div>
 
-        <div fallback-for="empty">
+        <div data-fallback-for="empty">
           <span v-html="icon" />
           <p>{{ emptyMessage }}</p>
         </div>

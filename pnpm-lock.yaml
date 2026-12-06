@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@andreasphil/command-bar':
-        specifier: github:andreasphil/command-bar#v0.17.0
-        version: https://codeload.github.com/andreasphil/command-bar/tar.gz/752ab39273b488f71cfc1269e2902a95916c4c57
+        specifier: github:andreasphil/command-bar#v0.19.0
+        version: https://codeload.github.com/andreasphil/command-bar/tar.gz/b1a704ad20a95a2bebd13436a31e2a3fcdd2bd04
       '@andreasphil/design-system':
-        specifier: github:andreasphil/design-system#v0.68.0
-        version: https://codeload.github.com/andreasphil/design-system/tar.gz/04b31452bb372b111d51d6f722a0ce697f9c4c35
+        specifier: github:andreasphil/design-system#v0.69.0
+        version: https://codeload.github.com/andreasphil/design-system/tar.gz/1fe024ed793da2c00c0113e9fbbce280b2dd0584
       '@andreasphil/textarea2':
         specifier: github:andreasphil/textarea2#v0.9.0
         version: https://codeload.github.com/andreasphil/textarea2/tar.gz/bea728b2ec4be1622a38132dad2dd5da70125da7
@@ -31,7 +31,7 @@ importers:
         version: 3.5.46(typescript@7.0.2)
       vue-router:
         specifier: 5.5.3
-        version: 5.5.3(@vue/compiler-sfc@3.5.46)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.0))(vue@3.5.46(typescript@7.0.2))
+        version: 5.5.3(@vue/compiler-sfc@3.5.46)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@7.0.2))
     devDependencies:
       '@types/node':
         specifier: 26.6.11
@@ -41,24 +41,20 @@ importers:
         version: 7.0.2
       vite:
         specifier: 8.4.0
-        version: 8.4.0(@types/node@26.6.11)(yaml@2.9.0)
+        version: 8.4.0(@types/node@26.6.11)
 
 packages:
 
-  '@andreasphil/command-bar@https://codeload.github.com/andreasphil/command-bar/tar.gz/752ab39273b488f71cfc1269e2902a95916c4c57':
-    resolution: {gitHosted: true, integrity: sha512-80YKrnz2F/9eKG8Klvf6l1USHZUVwVEqaMjDz+deCBPe1AML5vbUilpdEIkemZgfEcs1ultd0BOYGss7jC7ibQ==, tarball: https://codeload.github.com/andreasphil/command-bar/tar.gz/752ab39273b488f71cfc1269e2902a95916c4c57}
-    version: 0.17.0
+  '@andreasphil/command-bar@https://codeload.github.com/andreasphil/command-bar/tar.gz/b1a704ad20a95a2bebd13436a31e2a3fcdd2bd04':
+    resolution: {gitHosted: true, integrity: sha512-GYTFLJ9y0+X+66EcVY4cmFi2TYAsmYYUxHjPwIhkZ2qfSM0jhhHmK7o7YIOJYJntV5IQcQlNQ/eyfjlfpKnrcg==, tarball: https://codeload.github.com/andreasphil/command-bar/tar.gz/b1a704ad20a95a2bebd13436a31e2a3fcdd2bd04}
+    version: 0.19.0
     bundledDependencies:
       - lit-html
       - nanostores
 
-  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/04b31452bb372b111d51d6f722a0ce697f9c4c35':
-    resolution: {gitHosted: true, integrity: sha512-GRfe0AcBgMzAb1S9ywHX5iUmAOT+cuBDeLYPG5BLYTnxv2oZwgSOGX25FWYU95Xzo947wy9Ltynuju6KCWHfbw==, tarball: https://codeload.github.com/andreasphil/design-system/tar.gz/04b31452bb372b111d51d6f722a0ce697f9c4c35}
-    version: 0.68.0
-
-  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/77c050f573f6da54844f8768792cb8d1f831e4cd':
-    resolution: {gitHosted: true, integrity: sha512-ENLhkINwfr8vaLYcjiZlbqJHvHMPiTxMU0zq8e1kGXQtvfPit1pXS4W/Y2uI+giSyEesHxdRmiypmOlrR6AQAQ==, tarball: https://codeload.github.com/andreasphil/design-system/tar.gz/77c050f573f6da54844f8768792cb8d1f831e4cd}
-    version: 0.61.0
+  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/1fe024ed793da2c00c0113e9fbbce280b2dd0584':
+    resolution: {gitHosted: true, integrity: sha512-JV5vbYtKuuyCYgFl9bN6BpA9a67n71R7Wj7OrDf68KzafhnNkqw/wf05J9TTj46UvWswut1eMXpHu1bZ9SG3mg==, tarball: https://codeload.github.com/andreasphil/design-system/tar.gz/1fe024ed793da2c00c0113e9fbbce280b2dd0584}
+    version: 0.69.0
 
   '@andreasphil/textarea2@https://codeload.github.com/andreasphil/textarea2/tar.gz/bea728b2ec4be1622a38132dad2dd5da70125da7':
     resolution: {gitHosted: true, integrity: sha512-3HcVQGIYo7q7svTwvUqmY8gMA7WFddkErK0fwhujuhLXA6ZupRslDSE3PIeLEDZP9hoKE/kWiyPQWug75Ur4jw==, tarball: https://codeload.github.com/andreasphil/textarea2/tar.gz/bea728b2ec4be1622a38132dad2dd5da70125da7}
@@ -759,20 +755,11 @@ packages:
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
 
-  yaml@2.9.0:
-    resolution: {integrity: sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==}
-    engines: {node: '>= 14.6'}
-    hasBin: true
-
 snapshots:
 
-  '@andreasphil/command-bar@https://codeload.github.com/andreasphil/command-bar/tar.gz/752ab39273b488f71cfc1269e2902a95916c4c57':
-    dependencies:
-      '@andreasphil/design-system': https://codeload.github.com/andreasphil/design-system/tar.gz/77c050f573f6da54844f8768792cb8d1f831e4cd
+  '@andreasphil/command-bar@https://codeload.github.com/andreasphil/command-bar/tar.gz/b1a704ad20a95a2bebd13436a31e2a3fcdd2bd04': {}
 
-  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/04b31452bb372b111d51d6f722a0ce697f9c4c35': {}
-
-  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/77c050f573f6da54844f8768792cb8d1f831e4cd': {}
+  '@andreasphil/design-system@https://codeload.github.com/andreasphil/design-system/tar.gz/1fe024ed793da2c00c0113e9fbbce280b2dd0584': {}
 
   '@andreasphil/textarea2@https://codeload.github.com/andreasphil/textarea2/tar.gz/bea728b2ec4be1622a38132dad2dd5da70125da7': {}
 
@@ -1267,7 +1254,7 @@ snapshots:
       pathe: 2.0.3
       picomatch: 4.0.7
 
-  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.0)):
+  unplugin@3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -1275,9 +1262,9 @@ snapshots:
       webpack-virtual-modules: 0.6.2
     optionalDependencies:
       rolldown: 1.3.4
-      vite: 8.4.0(@types/node@26.6.11)(yaml@2.9.0)
+      vite: 8.4.0(@types/node@26.6.11)
 
-  vite@8.4.0(@types/node@26.6.11)(yaml@2.9.0):
+  vite@8.4.0(@types/node@26.6.11):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1288,9 +1275,8 @@ snapshots:
       '@types/node': 26.6.11
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      yaml: 2.9.0
 
-  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.0))(vue@3.5.46(typescript@7.0.2)):
+  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11))(vue@3.5.46(typescript@7.0.2)):
     dependencies:
       '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@7.0.2))
       '@vue/devtools-api': 8.2.1
@@ -1306,12 +1292,12 @@ snapshots:
       picomatch: 4.0.7
       scule: 1.3.0
       tinyglobby: 0.2.17
-      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.0))
+      unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11))
       unplugin-utils: 0.3.2
       vue: 3.5.46(typescript@7.0.2)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.46
-      vite: 8.4.0(@types/node@26.6.11)(yaml@2.9.0)
+      vite: 8.4.0(@types/node@26.6.11)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -1334,6 +1320,3 @@ snapshots:
       typescript: 7.0.2
 
   webpack-virtual-modules@0.6.2: {}
-
-  yaml@2.9.0:
-    optional: true

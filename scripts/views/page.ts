@@ -428,7 +428,7 @@ export default defineComponent({
   },
 
   template: html`
-    <article has-fallback>
+    <article data-has-fallback>
       <div>
         <textarea-2 v-if="pageText !== undefined" class="editor" overscroll ref="textareaEl">
           <textarea spellcheck="false" v-model="pageText"></textarea>
@@ -443,7 +443,7 @@ export default defineComponent({
         </textarea-2>
       </div>
 
-      <div fallback-for="empty">
+      <div data-fallback-for="empty">
         <span v-html="Ghost" />
         <p>This page doesn't exist.</p>
       </div>

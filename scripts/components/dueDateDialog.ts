@@ -71,9 +71,9 @@ export default defineComponent({
       </label>
 
       <template #footer>
-        <button @click="onClear()" variant="muted"><span v-html="CalendarX2" />Clear</button>
+        <button @click="onClear()" data-variant="muted"><span v-html="CalendarX2" />Clear</button>
         <div></div>
-        <button variant="secondary" @click="onCancel()">Cancel</button>
+        <button data-variant="secondary" @click="onCancel()">Cancel</button>
         <button @click="onConfirm()"><span v-html="CalendarCheck2" />Done</button>
       </template>
     </BaseDialog>
