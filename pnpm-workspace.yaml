@@ -1,4 +1,8 @@
 blockExoticSubdeps: false
 
+permissions:
+  vue-router:
+    skills: false
+
 update:
   githubActions: true
