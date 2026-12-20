@@ -2,6 +2,7 @@
 
 @import "@andreasphil/design-system/style.css" layer(base);
 @import "@andreasphil/design-system/utils.css" layer(utils);
+@import "@fontsource-variable/fira-code";
 
 @import "./components/item.css" layer(components);
 @import "./components/itemCard.css" layer(components);
@@ -9,13 +10,6 @@
 @import "./views/board.css" layer(components);
 @import "./views/pages.css" layer(components);
 @import "./views/settings.css" layer(components);
-
-@font-face {
-  font-family: "Fira Code Variable";
-  src: url("../assets/fonts/FiraCode-VF.woff2") format("woff2-variations");
-  font-weight: 300 700;
-  font-style: normal;
-}
 
 @layer base {
   :root {
