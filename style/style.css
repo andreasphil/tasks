@@ -2,7 +2,7 @@
 
 @import "@andreasphil/design-system/style.css" layer(base);
 @import "@andreasphil/design-system/utils.css" layer(utils);
-@import "@fontsource-variable/fira-code";
+@import "@fontsource-variable/jetbrains-mono";
 
 @import "./components/item.css" layer(components);
 @import "./components/itemCard.css" layer(components);
@@ -16,7 +16,7 @@
     --body-padding-x: 0rem;
     --body-padding-y: 0rem;
     --body-width: auto;
-    --font-family-mono: "Fira Code Variable", ui-monospace, monospace;
+    --font-family-mono: "JetBrains Mono Variable", ui-monospace, monospace;
     --font-size-h1: var(--font-size);
     --font-size-h2: var(--font-size);
     --font-size-mono: calc(var(--font-size) * 0.9);
