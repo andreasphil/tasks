@@ -55,7 +55,7 @@
     transition-property: background-color, border-color, color;
 
     &.dragover {
-      background: color-mix(in oklch, var(--primary-100), transparent 25%);
+      background: color-mix(in oklch, var(--primary), transparent 85%);
       border-color: var(--primary);
       color: var(--primary);
     }
